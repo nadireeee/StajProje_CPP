@@ -1,0 +1,7 @@
+<RCC>
+    <qresource prefix="/">
+        <file>icons/view_x.png</file>
+        <file>icons/view_y.png</file>
+        <file>icons/view_z.png</file>
+    </qresource>
+</RCC>
