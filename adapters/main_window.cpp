@@ -523,9 +523,29 @@ void MainWindow::refreshSpaceCombo()
     spaceCombo_->blockSignals(false);
 }
 
-void MainWindow::setSpinRangesFromMesh(const std::vector<Vertex>&)
+void MainWindow::setSpinRangesFromMesh(const std::vector<Vertex>& v)
 {
-    xSpinBox_->setRange(-9999999, 9999999);
-    ySpinBox_->setRange(-9999999, 9999999);
-    zSpinBox_->setRange(-9999999, 9999999);
+    if (v.empty())
+        return;
+
+    Vertex minV = v[0];
+    Vertex maxV = v[0];
+
+    for (const auto& vert : v) {
+        minV[0] = std::min(minV[0], vert[0]);
+        minV[1] = std::min(minV[1], vert[1]);
+        minV[2] = std::min(minV[2], vert[2]);
+
+        maxV[0] = std::max(maxV[0], vert[0]);
+        maxV[1] = std::max(maxV[1], vert[1]);
+        maxV[2] = std::max(maxV[2], vert[2]);
+    }
+
+    xSpinBox_->setRange(minV[0], maxV[0]);
+    ySpinBox_->setRange(minV[1], maxV[1]);
+    zSpinBox_->setRange(minV[2], maxV[2]);
+
+    xSpinBox_->setDecimals(6);
+    ySpinBox_->setDecimals(6);
+    zSpinBox_->setDecimals(6);
 }
